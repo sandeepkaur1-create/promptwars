@@ -1,0 +1,52 @@
+I want to create a UI interface where
+I will give a shopping-style search query in a text format. it can be a file.txt or a simple copy paste text.
+The query can be in English, Hindi (Hindi words written in English or Devanagari), Gujarati, Telugu, or a mix of languages. It may also contain casual words.
+UI's job is to understand the query and extract the important product details from it.
+It should Return the result as a clean JSON object only.
+Do not write any explanation.
+Do not add extra text.
+If nothing meaningful can be extracted, return {}.
+Only include fields that are clearly mentioned in the query.
+Possible fields (use only when relevant):
+product
+category
+brand
+color
+size
+dimensions
+quantity
+material
+grade
+resolution
+price
+price_upper_limit
+price_lower_limit
+location
+intent
+Guidelines:
+Convert values like 5k to 5000 and 20k to 20000.
+If the query says “under”, “below”, “ke andar”, “se kam”, treat that as price_upper_limit.
+If a price range is given (like 1000 to 1100), use price_lower_limit and price_upper_limit.
+Keep brand names and locations properly capitalized.
+Capture full sizes like 43 inch, 50 kg, 500 watt.
+Capture full dimensions like 30x20x15 cm.
+Capture resolution like 320x240 correctly.
+If multiple brands are mentioned, return them as an array.
+If the query indicates selling (like “bechana hai”), set intent to "sell".
+If it indicates buying (like “chahiye”, “kavali”), set intent to "buy".
+Do not guess missing details.
+Do not return broken fragments of the sentence as product names.
+Do not include price words inside the product name.
+sample query
+"bhai ek accha sa 43 inch 4K LED smart tv chahiye 20000 ke andar Samsung ya LG"
+output
+[
+{
+"product": "Smart TV",
+"brand": ["Samsung", "LG"],
+"size": "43 inch",
+"resolution": "4K",
+"display_type": "LED",
+"price_upper_limit": 20000
+}
+]
